@@ -1,0 +1,94 @@
+.booking-details-page {
+  display: grid;
+  gap: 1.05rem;
+}
+
+.details-card,
+.state-card {
+  border-radius: var(--fs-radius-xl);
+  background: linear-gradient(165deg, rgba(14, 22, 41, 0.9), rgba(8, 13, 27, 0.94));
+}
+
+.state-center {
+  display: flex;
+  justify-content: center;
+  padding: 2rem 0;
+}
+
+.error-text {
+  color: #fca5a5;
+}
+
+.eyebrow {
+  color: #38bdf8;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.7rem;
+}
+
+h1 {
+  margin: 0;
+  color: #f8fafc;
+}
+
+.text-muted-light {
+  color: #94a3b8;
+}
+
+.details-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.details-grid article {
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 0.9rem;
+  padding: 0.9rem;
+  background: rgba(15, 23, 42, 0.54);
+  transition: border-color var(--fs-transition), transform var(--fs-transition);
+}
+
+.details-grid article:hover {
+  border-color: rgba(125, 211, 252, 0.34);
+  transform: translateY(-2px);
+}
+
+.details-grid h3 {
+  margin: 0;
+  color: #f8fafc;
+  font-size: 0.9rem;
+}
+
+.details-grid p {
+  margin: 0.4rem 0 0;
+  color: #cbd5e1;
+}
+
+.status-scheduled {
+  background: rgba(59, 130, 246, 0.2);
+  color: #93c5fd;
+}
+
+.status-completed {
+  background: rgba(22, 163, 74, 0.2);
+  color: #86efac;
+}
+
+.status-cancelled {
+  background: rgba(220, 38, 38, 0.2);
+  color: #fca5a5;
+}
+
+@media (max-width: 767.98px) {
+  .details-grid {
+    grid-template-columns: 1fr;
+  }
+}

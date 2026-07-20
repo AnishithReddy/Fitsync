@@ -1,0 +1,19 @@
+.fitsync-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+  color: #94a3b8;
+  font-size: 0.83rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.16);
+  background: rgba(8, 12, 24, 0.74);
+  backdrop-filter: blur(10px);
+  border-radius: 0.95rem;
+}
+
+@media (max-width: 575.98px) {
+  .fitsync-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

@@ -1,0 +1,123 @@
+<section class="equipment-page fs-fade-in">
+  <mat-card class="equipment-card fs-slide-up">
+    <mat-card-content>
+      <div class="d-flex flex-column flex-lg-row justify-content-between gap-3 align-items-lg-center mb-3">
+        <div>
+          <p class="eyebrow mb-1">FitSync Equipment Operations</p>
+          <h1 class="mb-1">Equipment Management</h1>
+          <p class="subtitle mb-0">Track machine condition, maintenance cycles, and availability.</p>
+        </div>
+
+        <button mat-flat-button color="primary" type="button" (click)="openAddEquipmentDialog()" [disabled]="isSubmitting()">
+          <mat-icon>add_circle</mat-icon>
+          Add Equipment
+        </button>
+      </div>
+
+      <div class="filters-grid mb-3">
+        <mat-form-field appearance="outline" class="w-100 search-field">
+          <mat-label>Search equipment</mat-label>
+          <input matInput [formControl]="searchControl" placeholder="Search by machine name or status" />
+          <mat-icon matSuffix>search</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Condition</mat-label>
+          <mat-select [formControl]="conditionControl">
+            @for (condition of conditionOptions; track condition) {
+              <mat-option [value]="condition">{{ condition }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Availability</mat-label>
+          <mat-select [formControl]="availabilityControl">
+            @for (availability of availabilityOptions; track availability) {
+              <mat-option [value]="availability">{{ availability }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      @if (isLoading()) {
+        <div class="fs-skeleton-table mb-3">
+          @for (item of [1, 2, 3, 4]; track item) {
+            <div class="fs-skeleton-row">
+              <div class="fs-skeleton fs-skeleton-line"></div>
+              <div class="fs-skeleton fs-skeleton-line"></div>
+              <div class="fs-skeleton fs-skeleton-line"></div>
+              <div class="fs-skeleton fs-skeleton-line"></div>
+            </div>
+          }
+        </div>
+      } @else if (errorMessage()) {
+        <app-error-state [message]="errorMessage()!" (retry)="loadEquipment()" class="fs-empty-spacing" />
+      } @else if (dataSource.filteredData.length === 0) {
+        <app-empty-state
+          icon="fitness_center"
+          [title]="hasActiveFilters() ? 'No Equipment Matches Filters' : 'No Equipment Registered'"
+          [message]="hasActiveFilters() ? 'Adjust search, condition, or availability filters to continue.' : 'Add your first machine to begin equipment tracking.'"
+          [actionLabel]="hasActiveFilters() ? 'Clear Filters' : ''"
+          (actionClick)="resetFilters()"
+          class="fs-empty-spacing"
+        />
+      } @else {
+        <div class="table-wrap">
+          <table mat-table [dataSource]="dataSource" class="w-100">
+            <ng-container matColumnDef="machineName">
+              <th mat-header-cell *matHeaderCellDef>Machine Name</th>
+              <td mat-cell *matCellDef="let equipment">
+                <div class="machine-cell">
+                  <p class="name mb-0">{{ equipment.machineName }}</p>
+                  <p class="id mb-0">ID #{{ equipment.id }}</p>
+                </div>
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="conditionStatus">
+              <th mat-header-cell *matHeaderCellDef>Condition Status</th>
+              <td mat-cell *matCellDef="let equipment">
+                <mat-chip [class]="conditionClass(equipment.conditionStatus)">{{ equipment.conditionStatus }}</mat-chip>
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="lastMaintenanceDate">
+              <th mat-header-cell *matHeaderCellDef>Last Maintenance Date</th>
+              <td mat-cell *matCellDef="let equipment">{{ equipment.lastMaintenanceDate || 'N/A' }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="availability">
+              <th mat-header-cell *matHeaderCellDef>Availability</th>
+              <td mat-cell *matCellDef="let equipment">
+                <mat-chip [class]="availabilityClass(equipment.availability)">{{ equipment.availability }}</mat-chip>
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="actions">
+              <th mat-header-cell *matHeaderCellDef class="text-end">Actions</th>
+              <td mat-cell *matCellDef="let equipment" class="text-end">
+                <div class="action-buttons">
+                  <button mat-icon-button color="primary" type="button" [routerLink]="['/equipment', equipment.id]" aria-label="View equipment details">
+                    <mat-icon>visibility</mat-icon>
+                  </button>
+                  <button mat-icon-button color="primary" type="button" (click)="openEditEquipmentDialog(equipment)" [disabled]="isSubmitting()" aria-label="Edit equipment">
+                    <mat-icon>edit</mat-icon>
+                  </button>
+                  <button mat-icon-button color="warn" type="button" (click)="openDeleteEquipmentDialog(equipment)" [disabled]="isSubmitting()" aria-label="Delete equipment">
+                    <mat-icon>delete</mat-icon>
+                  </button>
+                </div>
+              </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+          </table>
+        </div>
+
+        <mat-paginator [pageSize]="10" [pageSizeOptions]="pageSizeOptions" showFirstLastButtons class="mt-2"></mat-paginator>
+      }
+    </mat-card-content>
+  </mat-card>
+</section>

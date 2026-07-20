@@ -1,0 +1,52 @@
+<section class="booking-details-page">
+  <button mat-stroked-button routerLink="/bookings" type="button" class="mb-3">
+    <mat-icon>arrow_back</mat-icon>
+    Back to Bookings
+  </button>
+
+  @if (isLoading()) {
+    <mat-card class="state-card">
+      <mat-card-content class="state-center">
+        <mat-spinner diameter="44"></mat-spinner>
+      </mat-card-content>
+    </mat-card>
+  } @else if (errorMessage()) {
+    <mat-card class="state-card">
+      <mat-card-content>
+        <p class="error-text mb-0">{{ errorMessage() }}</p>
+      </mat-card-content>
+    </mat-card>
+  } @else if (booking(); as item) {
+    <mat-card class="details-card">
+      <mat-card-content>
+        <div class="details-head">
+          <div>
+            <p class="eyebrow mb-1">Booking Profile</p>
+            <h1 class="mb-1">Booking #{{ item.id }}</h1>
+            <p class="mb-0 text-muted-light">{{ memberName() }} with {{ equipmentName() }}</p>
+          </div>
+          <mat-chip [class]="statusClass(item.status)">{{ item.status }}</mat-chip>
+        </div>
+
+        <div class="details-grid mt-4">
+          <article>
+            <h3>Member</h3>
+            <p>{{ memberName() }}</p>
+          </article>
+          <article>
+            <h3>Equipment</h3>
+            <p>{{ equipmentName() }}</p>
+          </article>
+          <article>
+            <h3>Booking Date</h3>
+            <p>{{ item.bookingDate }}</p>
+          </article>
+          <article>
+            <h3>Booking Time</h3>
+            <p>{{ item.bookingTime }}</p>
+          </article>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  }
+</section>

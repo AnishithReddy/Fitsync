@@ -1,0 +1,5 @@
+package com.fitsync.equipment.config;
+
+public class EquipmentDataInitializer {
+
+}

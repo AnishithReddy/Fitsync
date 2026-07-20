@@ -1,0 +1,56 @@
+<section class="member-details-page">
+  <button mat-stroked-button routerLink="/members" type="button" class="mb-3">
+    <mat-icon>arrow_back</mat-icon>
+    Back to Members
+  </button>
+
+  @if (isLoading()) {
+    <mat-card class="state-card">
+      <mat-card-content class="state-center">
+        <mat-spinner diameter="44"></mat-spinner>
+      </mat-card-content>
+    </mat-card>
+  } @else if (errorMessage()) {
+    <mat-card class="state-card">
+      <mat-card-content>
+        <p class="error-text mb-0">{{ errorMessage() }}</p>
+      </mat-card-content>
+    </mat-card>
+  } @else if (member(); as item) {
+    <mat-card class="details-card">
+      <mat-card-content>
+        <div class="details-head">
+          <div>
+            <p class="eyebrow mb-1">Member Profile</p>
+            <h1 class="mb-1">{{ item.firstName }} {{ item.lastName }}</h1>
+            <p class="mb-0 text-muted-light">Member ID: {{ item.id }}</p>
+          </div>
+          <mat-chip [class]="statusClass(item.membershipStatus)">{{ item.membershipStatus }}</mat-chip>
+        </div>
+
+        <div class="details-grid mt-4">
+          <article>
+            <h3>Email</h3>
+            <p>{{ item.email }}</p>
+          </article>
+          <article>
+            <h3>Phone</h3>
+            <p>{{ item.phone || 'Not provided' }}</p>
+          </article>
+          <article>
+            <h3>Address</h3>
+            <p>{{ item.address || 'Not provided' }}</p>
+          </article>
+          <article>
+            <h3>Joined</h3>
+            <p>{{ item.joinedAt || 'Not available' }}</p>
+          </article>
+          <article class="full-width">
+            <h3>Notes</h3>
+            <p>{{ item.notes || 'No notes added.' }}</p>
+          </article>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  }
+</section>

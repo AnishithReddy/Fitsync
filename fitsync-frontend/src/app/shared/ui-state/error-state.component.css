@@ -1,0 +1,31 @@
+.ui-error-state {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 0.62rem;
+  padding: 1.85rem 1.05rem;
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  border-radius: 1rem;
+  background: rgba(127, 29, 29, 0.18);
+}
+
+.error-icon {
+  width: 2rem;
+  height: 2rem;
+  font-size: 2rem;
+  color: #fca5a5;
+}
+
+h3 {
+  margin: 0;
+  color: #fee2e2;
+  font-size: 1.03rem;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0;
+  color: #fecaca;
+  font-size: 0.85rem;
+  max-width: 42ch;
+}

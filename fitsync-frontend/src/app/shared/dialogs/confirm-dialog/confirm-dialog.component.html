@@ -1,0 +1,20 @@
+<div class="confirm-dialog-wrapper">
+  <div class="d-flex align-items-start gap-3">
+    <div class="dialog-icon-shell">
+      <mat-icon>{{ data.icon ?? 'warning' }}</mat-icon>
+    </div>
+    <div class="dialog-copy">
+      <h2 mat-dialog-title>{{ data.title }}</h2>
+      <mat-dialog-content>
+        <p>{{ data.message }}</p>
+      </mat-dialog-content>
+    </div>
+  </div>
+
+  <mat-dialog-actions align="end" class="pt-2">
+    <button mat-stroked-button type="button" (click)="cancel()">{{ data.cancelText ?? 'Cancel' }}</button>
+    <button mat-flat-button type="button" [color]="data.confirmColor ?? 'primary'" (click)="confirm()">
+      {{ data.confirmText ?? 'Confirm' }}
+    </button>
+  </mat-dialog-actions>
+</div>

@@ -1,0 +1,26 @@
+.shell-container {
+  min-height: calc(100dvh - 72px);
+  background: transparent;
+}
+
+mat-sidenav {
+  width: 300px;
+}
+
+.shell-content {
+  min-height: calc(100dvh - 72px - 43px);
+  padding-bottom: 1.6rem;
+  max-width: min(1440px, 100%);
+  margin-inline: auto;
+}
+
+@media (max-width: 991.98px) {
+  .shell-content {
+    padding-inline: 0.9rem !important;
+    padding-top: 0.95rem !important;
+  }
+
+  mat-sidenav {
+    width: min(82vw, 310px);
+  }
+}

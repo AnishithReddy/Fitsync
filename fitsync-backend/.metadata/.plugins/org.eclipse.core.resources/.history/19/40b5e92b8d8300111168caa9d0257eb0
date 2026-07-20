@@ -1,0 +1,141 @@
+package com.fitsync.booking.service;
+
+import com.fitsync.booking.client.EquipmentClient;
+import com.fitsync.booking.client.MemberClient;
+import com.fitsync.booking.dto.BookingRequestDTO;
+import com.fitsync.booking.dto.BookingResponseDTO;
+import com.fitsync.booking.entity.Booking;
+import com.fitsync.booking.repository.BookingRepository;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.stream.Collectors;
+
+@Service
+public class BookingServiceImpl implements BookingService {
+
+    private final BookingRepository repository;
+    private final MemberClient memberClient;
+    private final EquipmentClient equipmentClient;
+
+    public BookingServiceImpl(BookingRepository repository,
+                              MemberClient memberClient,
+                              EquipmentClient equipmentClient) {
+        this.repository = repository;
+        this.memberClient = memberClient;
+        this.equipmentClient = equipmentClient;
+    }
+    
+    @Override
+    public List<BookingResponseDTO> getAllBookings() {
+
+        return repository.findAll()
+                .stream()
+                .map(b -> new BookingResponseDTO(
+                        b.getId(),
+                        b.getMemberId(),
+                        b.getEquipmentId(),
+                        b.getBookingTime()))
+                .toList();
+    }
+
+    @Override
+    public java.util.concurrent.CompletableFuture<BookingResponseDTO> createBooking(BookingRequestDTO request) {
+
+        try {
+            memberClient.getMemberById(request.getMemberId());
+        } catch (Exception e) {
+            throw new RuntimeException("Member not found with id: " + request.getMemberId());
+        }
+
+        try {
+            equipmentClient.getEquipmentById(request.getEquipmentId());
+        } catch (Exception e) {
+            throw new RuntimeException("Equipment not found with id: " + request.getEquipmentId());
+        }
+
+        Booking booking = new Booking(
+                request.getMemberId(),
+                request.getEquipmentId(),
+                request.getBookingTime()
+        );
+
+        Booking saved = repository.save(booking);
+
+        BookingResponseDTO response = new BookingResponseDTO(
+                saved.getId(),
+                saved.getMemberId(),
+                saved.getEquipmentId(),
+                saved.getBookingTime()
+        );
+
+        return java.util.concurrent.CompletableFuture.completedFuture(response);
+    }
+
+    @Override
+    public BookingResponseDTO getBookingById(Long id) {
+        Booking booking = repository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Booking not found with id: " + id));
+
+        return new BookingResponseDTO(
+                booking.getId(),
+                booking.getMemberId(),
+                booking.getEquipmentId(),
+                booking.getBookingTime()
+        );
+    }
+
+    @Override
+    public List<BookingResponseDTO> getBookingsByMemberId(Long memberId) {
+
+        return repository.findByMemberId(memberId)
+                .stream()
+                .map(b -> new BookingResponseDTO(
+                        b.getId(),
+                        b.getMemberId(),
+                        b.getEquipmentId(),
+                        b.getBookingTime()))
+                .toList();
+    }
+
+    @Override
+    public List<BookingResponseDTO> getBookingsByEquipmentId(Long equipmentId) {
+
+        return repository.findByEquipmentId(equipmentId)
+                .stream()
+                .map(b -> new BookingResponseDTO(
+                        b.getId(),
+                        b.getMemberId(),
+                        b.getEquipmentId(),
+                        b.getBookingTime()))
+                .toList();
+    }
+
+    @Override
+    public BookingResponseDTO updateBooking(Long id, BookingRequestDTO request) {
+
+        Booking booking = repository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Booking not found with id: " + id));
+
+        booking.setMemberId(request.getMemberId());
+        booking.setEquipmentId(request.getEquipmentId());
+        booking.setBookingTime(request.getBookingTime());
+
+        Booking updated = repository.save(booking);
+
+        return new BookingResponseDTO(
+                updated.getId(),
+                updated.getMemberId(),
+                updated.getEquipmentId(),
+                updated.getBookingTime()
+        );
+    }
+
+    @Override
+    public void deleteBooking(Long id) {
+        if (!repository.existsById(id)) {
+            throw new RuntimeException("Booking not found with id: " + id);
+        }
+        repository.deleteById(id);
+    }
+}

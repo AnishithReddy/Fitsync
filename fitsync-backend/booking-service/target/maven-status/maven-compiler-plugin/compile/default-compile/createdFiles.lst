@@ -1,0 +1,17 @@
+com\fitsync\booking\client\dto\EquipmentSummaryDTO.class
+com\fitsync\booking\service\BookingService.class
+com\fitsync\booking\client\MemberClient.class
+com\fitsync\booking\entity\Booking.class
+com\fitsync\booking\entity\BookingStatus.class
+com\fitsync\booking\client\dto\MemberSummaryDTO.class
+com\fitsync\booking\dto\BookingRequestDTO.class
+com\fitsync\booking\dto\BookingResponseDTO.class
+com\fitsync\booking\client\EquipmentClient.class
+com\fitsync\booking\BookingServiceApplication.class
+com\fitsync\booking\exception\InvalidBookingException.class
+com\fitsync\booking\controller\BookingController.class
+com\fitsync\booking\exception\BookingNotFoundException.class
+com\fitsync\booking\repository\BookingRepository.class
+com\fitsync\booking\exception\ErrorResponse.class
+com\fitsync\booking\exception\GlobalExceptionHandler.class
+com\fitsync\booking\service\BookingServiceImpl.class

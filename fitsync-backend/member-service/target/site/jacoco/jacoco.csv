@@ -1,0 +1,12 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+member-service,com.fitsync.member.entity,Member,0,31,0,0,0,9,0,9,0,9
+member-service,com.fitsync.member.security,WebSecurityConfig,16,7,0,0,3,3,2,2,2,2
+member-service,com.fitsync.member.dto,MemberResponseDTO,3,27,0,0,1,10,1,5,1,5
+member-service,com.fitsync.member.dto,MemberRequestDTO,0,24,0,0,0,10,0,7,0,7
+member-service,com.fitsync.member.service,MemberServiceImpl,12,223,0,6,3,63,0,11,0,8
+member-service,com.fitsync.member.exception,ErrorDetails,56,0,0,0,24,0,12,0,12,0
+member-service,com.fitsync.member.exception,GlobalExceptionHandler,0,69,0,0,0,13,0,3,0,3
+member-service,com.fitsync.member.exception,ResourceNotFoundException,4,0,0,0,2,0,1,0,1,0
+member-service,com.fitsync.member.client.dto,EquipmentSummaryDTO,0,31,0,0,0,13,0,9,0,9
+member-service,com.fitsync.member,MemberServiceApplication,5,3,0,0,2,1,1,1,1,1
+member-service,com.fitsync.member.controller,MemberController,7,42,0,0,2,11,1,6,1,6

@@ -1,0 +1,5 @@
+com\fitsync\member\service\MemberServiceImplTest.class
+com\fitsync\member\controller\MemberControllerTest.class
+com\fitsync\member\exception\GlobalExceptionHandlerTest.class
+com\fitsync\member\client\dto\EquipmentSummaryDTOTest.class
+com\fitsync\member\security\WebSecurityConfigTest.class

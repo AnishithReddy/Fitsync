@@ -1,0 +1,11 @@
+com\fitsync\booking\controller\BookingControllerTest.class
+com\fitsync\booking\dto\BookingRequestDTOTest.class
+com\fitsync\booking\exception\BookingNotFoundExceptionTest.class
+com\fitsync\booking\exception\InvalidBookingExceptionTest.class
+com\fitsync\booking\client\ClientInterfaceTest.class
+com\fitsync\booking\exception\GlobalExceptionHandlerTest.class
+com\fitsync\booking\exception\ErrorResponseTest.class
+com\fitsync\booking\service\BookingServiceImplTest.class
+com\fitsync\booking\entity\BookingTest.class
+com\fitsync\booking\entity\package-info.class
+com\fitsync\booking\dto\BookingResponseDTOTest.class

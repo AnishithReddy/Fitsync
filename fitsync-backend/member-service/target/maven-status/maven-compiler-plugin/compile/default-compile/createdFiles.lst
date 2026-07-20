@@ -1,0 +1,14 @@
+com\fitsync\member\client\dto\EquipmentSummaryDTO.class
+com\fitsync\member\client\EquipmentClient.class
+com\fitsync\member\exception\ResourceNotFoundException.class
+com\fitsync\member\service\MemberService.class
+com\fitsync\member\repository\MemberRepository.class
+com\fitsync\member\controller\MemberController.class
+com\fitsync\member\service\MemberServiceImpl.class
+com\fitsync\member\dto\MemberRequestDTO.class
+com\fitsync\member\entity\Member.class
+com\fitsync\member\exception\ErrorDetails.class
+com\fitsync\member\MemberServiceApplication.class
+com\fitsync\member\security\WebSecurityConfig.class
+com\fitsync\member\exception\GlobalExceptionHandler.class
+com\fitsync\member\dto\MemberResponseDTO.class

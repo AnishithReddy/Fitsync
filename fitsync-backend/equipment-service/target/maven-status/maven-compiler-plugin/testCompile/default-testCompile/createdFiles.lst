@@ -1,0 +1,3 @@
+com\fitsync\equipment\controller\EquipmentControllerTest.class
+com\fitsync\equipment\exception\GlobalExceptionHandlerTest.class
+com\fitsync\equipment\service\EquipmentServiceImplTest.class

@@ -1,0 +1,112 @@
+<section class="members-page fs-fade-in">
+  <mat-card class="members-card fs-slide-up">
+    <mat-card-content>
+      <div class="d-flex flex-column flex-lg-row justify-content-between gap-3 align-items-lg-center mb-3">
+        <div>
+          <p class="eyebrow mb-1">FitSync Member Operations</p>
+          <h1 class="mb-1">Members Management</h1>
+          <p class="subtitle mb-0">Manage registrations, status transitions, and profile details.</p>
+        </div>
+
+        <button mat-flat-button color="primary" type="button" (click)="openAddMemberDialog()" [disabled]="isSubmitting()">
+          <mat-icon>person_add</mat-icon>
+          Add Member
+        </button>
+      </div>
+
+      <div class="filters-grid mb-3">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Search members</mat-label>
+          <input matInput [formControl]="searchControl" placeholder="Search by name or email" />
+          <mat-icon matSuffix>search</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Filter by status</mat-label>
+          <mat-select [formControl]="statusControl">
+            @for (status of statusOptions; track status) {
+              <mat-option [value]="status">{{ status }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      @if (isLoading()) {
+        <div class="fs-skeleton-table mb-3">
+          @for (item of [1, 2, 3, 4]; track item) {
+            <div class="fs-skeleton-row">
+              <div class="fs-skeleton fs-skeleton-line"></div>
+              <div class="fs-skeleton fs-skeleton-line"></div>
+              <div class="fs-skeleton fs-skeleton-line"></div>
+              <div class="fs-skeleton fs-skeleton-line"></div>
+            </div>
+          }
+        </div>
+      } @else if (errorMessage()) {
+        <app-error-state [message]="errorMessage()!" (retry)="loadMembers()" class="fs-empty-spacing" />
+      } @else if (dataSource.filteredData.length === 0) {
+        <app-empty-state
+          icon="groups"
+          [title]="hasActiveFilters() ? 'No Members Match Filters' : 'No Members Yet'"
+          [message]="hasActiveFilters() ? 'Try adjusting your search or status filter to see more results.' : 'Add your first gym member to start operations.'"
+          [actionLabel]="hasActiveFilters() ? 'Clear Filters' : ''"
+          (actionClick)="resetFilters()"
+          class="fs-empty-spacing"
+        />
+      } @else {
+        <div class="table-wrap">
+          <table mat-table [dataSource]="dataSource" class="w-100">
+            <ng-container matColumnDef="member">
+              <th mat-header-cell *matHeaderCellDef>Member</th>
+              <td mat-cell *matCellDef="let member">
+                <div class="member-cell">
+                  <p class="name mb-0">{{ memberDisplayName(member) }}</p>
+                  <p class="id mb-0">ID #{{ member.id }}</p>
+                </div>
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="email">
+              <th mat-header-cell *matHeaderCellDef>Email</th>
+              <td mat-cell *matCellDef="let member">{{ member.email }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="status">
+              <th mat-header-cell *matHeaderCellDef>Status</th>
+              <td mat-cell *matCellDef="let member">
+                <mat-chip [class]="statusClass(member.membershipStatus)">{{ member.membershipStatus }}</mat-chip>
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="actions">
+              <th mat-header-cell *matHeaderCellDef class="text-end">Actions</th>
+              <td mat-cell *matCellDef="let member" class="text-end">
+                <div class="action-buttons">
+                  <button mat-icon-button color="primary" type="button" [routerLink]="['/members', member.id]" aria-label="View member details">
+                    <mat-icon>visibility</mat-icon>
+                  </button>
+                  <button mat-icon-button color="primary" type="button" (click)="openEditMemberDialog(member)" [disabled]="isSubmitting()" aria-label="Edit member">
+                    <mat-icon>edit</mat-icon>
+                  </button>
+                  <button mat-icon-button color="warn" type="button" (click)="openDeleteMemberDialog(member)" [disabled]="isSubmitting()" aria-label="Delete member">
+                    <mat-icon>delete</mat-icon>
+                  </button>
+                </div>
+              </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+          </table>
+        </div>
+
+        <mat-paginator
+          [pageSize]="10"
+          [pageSizeOptions]="pageSizeOptions"
+          showFirstLastButtons
+          class="mt-2"
+        ></mat-paginator>
+      }
+    </mat-card-content>
+  </mat-card>
+</section>

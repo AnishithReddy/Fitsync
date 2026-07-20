@@ -1,0 +1,27 @@
+.booking-form-page {
+  display: grid;
+  gap: 1.05rem;
+}
+
+.booking-form-card {
+  border-radius: var(--fs-radius-xl);
+  background: linear-gradient(165deg, rgba(14, 22, 41, 0.9), rgba(8, 13, 27, 0.94));
+}
+
+.eyebrow {
+  color: #38bdf8;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.7rem;
+}
+
+h1 {
+  margin: 0;
+  color: #f8fafc;
+  font-size: clamp(1.3rem, 1.07rem + 1vw, 1.9rem);
+  letter-spacing: -0.01em;
+}
+
+.subtitle {
+  color: #94a3b8;
+}

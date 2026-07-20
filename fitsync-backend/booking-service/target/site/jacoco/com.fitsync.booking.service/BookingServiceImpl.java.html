@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>BookingServiceImpl.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">booking-service</a> &gt; <a href="index.source.html" class="el_package">com.fitsync.booking.service</a> &gt; <span class="el_source">BookingServiceImpl.java</span></div><h1>BookingServiceImpl.java</h1><pre class="source lang-java linenums">package com.fitsync.booking.service;
+
+import com.fitsync.booking.client.EquipmentClient;
+import com.fitsync.booking.client.MemberClient;
+import com.fitsync.booking.dto.BookingRequestDTO;
+import com.fitsync.booking.dto.BookingResponseDTO;
+import com.fitsync.booking.entity.Booking;
+import com.fitsync.booking.repository.BookingRepository;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.stream.Collectors;
+
+@Service
+public class BookingServiceImpl implements BookingService {
+
+    private final BookingRepository repository;
+    private final MemberClient memberClient;
+    private final EquipmentClient equipmentClient;
+
+    public BookingServiceImpl(BookingRepository repository,
+                              MemberClient memberClient,
+<span class="fc" id="L23">                              EquipmentClient equipmentClient) {</span>
+<span class="fc" id="L24">        this.repository = repository;</span>
+<span class="fc" id="L25">        this.memberClient = memberClient;</span>
+<span class="fc" id="L26">        this.equipmentClient = equipmentClient;</span>
+<span class="fc" id="L27">    }</span>
+
+    @Override
+    public java.util.concurrent.CompletableFuture&lt;BookingResponseDTO&gt; createBooking(BookingRequestDTO request) {
+
+        try {
+<span class="fc" id="L33">            memberClient.getMemberById(request.getMemberId());</span>
+<span class="nc" id="L34">        } catch (Exception e) {</span>
+<span class="nc" id="L35">            throw new RuntimeException(&quot;Member not found with id: &quot; + request.getMemberId());</span>
+<span class="fc" id="L36">        }</span>
+
+        try {
+<span class="fc" id="L39">            equipmentClient.getEquipmentById(request.getEquipmentId());</span>
+<span class="nc" id="L40">        } catch (Exception e) {</span>
+<span class="nc" id="L41">            throw new RuntimeException(&quot;Equipment not found with id: &quot; + request.getEquipmentId());</span>
+<span class="fc" id="L42">        }</span>
+
+<span class="fc" id="L44">        Booking booking = new Booking(</span>
+<span class="fc" id="L45">                request.getMemberId(),</span>
+<span class="fc" id="L46">                request.getEquipmentId(),</span>
+<span class="fc" id="L47">                request.getBookingTime()</span>
+        );
+
+<span class="fc" id="L50">        Booking saved = repository.save(booking);</span>
+
+<span class="fc" id="L52">        BookingResponseDTO response = new BookingResponseDTO(</span>
+<span class="fc" id="L53">                saved.getId(),</span>
+<span class="fc" id="L54">                saved.getMemberId(),</span>
+<span class="fc" id="L55">                saved.getEquipmentId(),</span>
+<span class="fc" id="L56">                saved.getBookingTime()</span>
+        );
+
+<span class="fc" id="L59">        return java.util.concurrent.CompletableFuture.completedFuture(response);</span>
+    }
+
+    @Override
+    public BookingResponseDTO getBookingById(Long id) {
+<span class="fc" id="L64">        Booking booking = repository.findById(id)</span>
+<span class="fc" id="L65">                .orElseThrow(() -&gt; new RuntimeException(&quot;Booking not found with id: &quot; + id));</span>
+
+<span class="fc" id="L67">        return new BookingResponseDTO(</span>
+<span class="fc" id="L68">                booking.getId(),</span>
+<span class="fc" id="L69">                booking.getMemberId(),</span>
+<span class="fc" id="L70">                booking.getEquipmentId(),</span>
+<span class="fc" id="L71">                booking.getBookingTime()</span>
+        );
+    }
+
+    @Override
+    public List&lt;BookingResponseDTO&gt; getBookingsByMemberId(Long memberId) {
+<span class="fc" id="L77">        return repository.findAll().stream()</span>
+<span class="fc" id="L78">                .filter(b -&gt; b.getMemberId().equals(memberId))</span>
+<span class="fc" id="L79">                .map(b -&gt; new BookingResponseDTO(</span>
+<span class="fc" id="L80">                        b.getId(), b.getMemberId(), b.getEquipmentId(), b.getBookingTime()))</span>
+<span class="fc" id="L81">                .collect(Collectors.toList());</span>
+    }
+
+    @Override
+    public List&lt;BookingResponseDTO&gt; getBookingsByEquipmentId(Long equipmentId) {
+<span class="fc" id="L86">        return repository.findAll().stream()</span>
+<span class="fc" id="L87">                .filter(b -&gt; b.getEquipmentId().equals(equipmentId))</span>
+<span class="fc" id="L88">                .map(b -&gt; new BookingResponseDTO(</span>
+<span class="fc" id="L89">                        b.getId(), b.getMemberId(), b.getEquipmentId(), b.getBookingTime()))</span>
+<span class="fc" id="L90">                .collect(Collectors.toList());</span>
+    }
+
+    @Override
+    public BookingResponseDTO updateBooking(Long id, BookingRequestDTO request) {
+
+<span class="fc" id="L96">        Booking booking = repository.findById(id)</span>
+<span class="pc" id="L97">                .orElseThrow(() -&gt; new RuntimeException(&quot;Booking not found with id: &quot; + id));</span>
+
+<span class="fc" id="L99">        booking.setMemberId(request.getMemberId());</span>
+<span class="fc" id="L100">        booking.setEquipmentId(request.getEquipmentId());</span>
+<span class="fc" id="L101">        booking.setBookingTime(request.getBookingTime());</span>
+
+<span class="fc" id="L103">        Booking updated = repository.save(booking);</span>
+
+<span class="fc" id="L105">        return new BookingResponseDTO(</span>
+<span class="fc" id="L106">                updated.getId(),</span>
+<span class="fc" id="L107">                updated.getMemberId(),</span>
+<span class="fc" id="L108">                updated.getEquipmentId(),</span>
+<span class="fc" id="L109">                updated.getBookingTime()</span>
+        );
+    }
+
+    @Override
+    public void deleteBooking(Long id) {
+<span class="pc bpc" id="L115" title="1 of 2 branches missed.">        if (!repository.existsById(id)) {</span>
+<span class="nc" id="L116">            throw new RuntimeException(&quot;Booking not found with id: &quot; + id);</span>
+        }
+<span class="fc" id="L118">        repository.deleteById(id);</span>
+<span class="fc" id="L119">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

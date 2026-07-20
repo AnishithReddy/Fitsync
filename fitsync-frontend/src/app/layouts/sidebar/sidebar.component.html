@@ -1,0 +1,25 @@
+<aside class="sidebar-wrapper h-100">
+  <div class="sidebar-head px-3 py-3">
+    <h2 class="m-0">FitSync</h2>
+    <p class="m-0 mt-1">Fitness Management</p>
+  </div>
+
+  <mat-divider />
+
+  <nav class="sidebar-nav py-2" aria-label="Primary navigation">
+    @for (item of navItems(); track item.label) {
+      <button
+        type="button"
+        class="sidebar-item"
+        [class.active-link]="isActive(item)"
+        [class.logout-item]="item.action === 'logout'"
+        [attr.aria-current]="isActive(item) ? 'page' : null"
+        [attr.aria-label]="item.label"
+        (click)="onItemClick(item)"
+      >
+        <mat-icon>{{ item.icon }}</mat-icon>
+        <span>{{ item.label }}</span>
+      </button>
+    }
+  </nav>
+</aside>

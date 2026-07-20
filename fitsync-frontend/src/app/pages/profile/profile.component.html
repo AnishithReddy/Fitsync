@@ -1,0 +1,190 @@
+<section class="profile-page fs-fade-in">
+  <div class="page-header mb-3">
+    <p class="eyebrow mb-1">FitSync Account Center</p>
+    <h1 class="mb-1">Profile & Settings</h1>
+    <p class="subtitle mb-0">Manage your account information, security settings, and avatar.</p>
+  </div>
+
+  @if (isLoadingProfile()) {
+    <mat-card class="profile-card fs-slide-up">
+      <mat-card-content>
+        <div class="loader-layout">
+          <div class="fs-skeleton avatar-skeleton"></div>
+          <div class="fs-skeleton fs-skeleton-line w-50"></div>
+          <div class="fs-skeleton fs-skeleton-line w-25"></div>
+          <div class="fs-skeleton fs-skeleton-line w-100"></div>
+          <div class="fs-skeleton fs-skeleton-line w-100"></div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  } @else if (loadError()) {
+    <app-error-state [message]="loadError()!" (retry)="loadProfile()" />
+  } @else if (profile(); as userProfile) {
+    <div class="profile-layout">
+      <mat-card class="profile-card profile-summary-card fs-slide-up">
+        <mat-card-content>
+          <div class="avatar-shell">
+            @if (userProfile.avatarUrl) {
+              <img [src]="userProfile.avatarUrl" [alt]="displayName()" class="avatar-image" />
+            } @else {
+              <span>{{ avatarInitials() }}</span>
+            }
+          </div>
+
+          <h2 class="name mb-1">{{ displayName() }}</h2>
+          <p class="username mb-2">{{ userProfile.username }}</p>
+
+          <mat-chip class="role-chip mb-3">{{ userProfile.role ?? 'USER' }}</mat-chip>
+
+          <input #avatarUploadInput type="file" class="d-none" accept="image/*" (change)="uploadAvatar($event)" />
+          <button
+            mat-stroked-button
+            type="button"
+            class="w-100"
+            [disabled]="isUploadingAvatar()"
+            (click)="avatarUploadInput.click()"
+          >
+            <span class="button-content">
+              @if (isUploadingAvatar()) {
+                <mat-spinner diameter="18"></mat-spinner>
+              }
+              <span>{{ isUploadingAvatar() ? 'Uploading...' : 'Change Avatar' }}</span>
+            </span>
+          </button>
+
+          <mat-divider class="my-3"></mat-divider>
+
+          <div class="meta-row">
+            <span>Email</span>
+            <strong>{{ userProfile.email }}</strong>
+          </div>
+          <div class="meta-row">
+            <span>Phone</span>
+            <strong>{{ userProfile.phoneNumber || 'Not set' }}</strong>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <div class="forms-column">
+        <mat-card class="profile-card fs-slide-up">
+          <mat-card-content>
+            <div class="card-head mb-3">
+              <h3 class="mb-1">Edit Profile</h3>
+              <p class="mb-0">Keep your account information up to date.</p>
+            </div>
+
+            <form [formGroup]="profileForm" (ngSubmit)="saveProfile()" class="form-grid">
+              <mat-form-field appearance="outline">
+                <mat-label>Username</mat-label>
+                <input matInput formControlName="username" />
+                @if (profileForm.controls.username.hasError('required') && profileForm.controls.username.touched) {
+                  <mat-error>Username is required.</mat-error>
+                }
+                @if (profileForm.controls.username.hasError('minlength') && profileForm.controls.username.touched) {
+                  <mat-error>Username must be at least 3 characters.</mat-error>
+                }
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Email</mat-label>
+                <input matInput type="email" formControlName="email" />
+                @if (profileForm.controls.email.hasError('required') && profileForm.controls.email.touched) {
+                  <mat-error>Email is required.</mat-error>
+                }
+                @if (profileForm.controls.email.hasError('email') && profileForm.controls.email.touched) {
+                  <mat-error>Enter a valid email address.</mat-error>
+                }
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>First Name</mat-label>
+                <input matInput formControlName="firstName" />
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Last Name</mat-label>
+                <input matInput formControlName="lastName" />
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="full-span">
+                <mat-label>Phone Number</mat-label>
+                <input matInput formControlName="phoneNumber" />
+                <mat-hint>Allowed: digits, spaces, +, -, parentheses</mat-hint>
+                @if (profileForm.controls.phoneNumber.hasError('pattern') && profileForm.controls.phoneNumber.touched) {
+                  <mat-error>Phone number contains invalid characters.</mat-error>
+                }
+              </mat-form-field>
+
+              <div class="d-flex justify-content-end full-span">
+                <button mat-flat-button color="primary" type="submit" [disabled]="isSavingProfile()">
+                  <span class="button-content">
+                    @if (isSavingProfile()) {
+                      <mat-spinner diameter="18"></mat-spinner>
+                    }
+                    <span>{{ isSavingProfile() ? 'Saving...' : 'Save Changes' }}</span>
+                  </span>
+                </button>
+              </div>
+            </form>
+          </mat-card-content>
+        </mat-card>
+
+        <mat-card class="profile-card fs-slide-up">
+          <mat-card-content>
+            <div class="card-head mb-3">
+              <h3 class="mb-1">Change Password</h3>
+              <p class="mb-0">Use a strong password to secure your FitSync account.</p>
+            </div>
+
+            <form [formGroup]="passwordForm" (ngSubmit)="submitPasswordChange()" class="password-form">
+              <mat-form-field appearance="outline" class="w-100">
+                <mat-label>Current Password</mat-label>
+                <input matInput type="password" formControlName="currentPassword" />
+                @if (passwordForm.controls.currentPassword.hasError('required') && passwordForm.controls.currentPassword.touched) {
+                  <mat-error>Current password is required.</mat-error>
+                }
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="w-100">
+                <mat-label>New Password</mat-label>
+                <input matInput type="password" formControlName="newPassword" />
+                <mat-hint>Use at least 8 characters with mixed character types.</mat-hint>
+                @if (passwordForm.controls.newPassword.hasError('required') && passwordForm.controls.newPassword.touched) {
+                  <mat-error>New password is required.</mat-error>
+                }
+                @if (passwordForm.controls.newPassword.hasError('minlength') && passwordForm.controls.newPassword.touched) {
+                  <mat-error>New password must be at least 8 characters.</mat-error>
+                }
+                @if (passwordForm.controls.newPassword.hasError('weakPassword') && passwordForm.controls.newPassword.touched) {
+                  <mat-error>Use upper, lower, number, and special character.</mat-error>
+                }
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="w-100">
+                <mat-label>Confirm New Password</mat-label>
+                <input matInput type="password" formControlName="confirmPassword" />
+                @if (passwordForm.controls.confirmPassword.hasError('required') && passwordForm.controls.confirmPassword.touched) {
+                  <mat-error>Please confirm your new password.</mat-error>
+                }
+                @if (hasPasswordMismatch()) {
+                  <mat-error>Passwords do not match.</mat-error>
+                }
+              </mat-form-field>
+
+              <div class="d-flex justify-content-end">
+                <button mat-flat-button color="primary" type="submit" [disabled]="isChangingPassword()">
+                  <span class="button-content">
+                    @if (isChangingPassword()) {
+                      <mat-spinner diameter="18"></mat-spinner>
+                    }
+                    <span>{{ isChangingPassword() ? 'Updating...' : 'Change Password' }}</span>
+                  </span>
+                </button>
+              </div>
+            </form>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </div>
+  }
+</section>

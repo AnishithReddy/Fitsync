@@ -1,0 +1,112 @@
+<section class="bookings-page fs-fade-in">
+  <mat-card class="bookings-card fs-slide-up">
+    <mat-card-content>
+      <div class="d-flex flex-column flex-lg-row justify-content-between gap-3 align-items-lg-center mb-3">
+        <div>
+          <p class="eyebrow mb-1">FitSync Booking Operations</p>
+          <h1 class="mb-1">Booking Management</h1>
+          <p class="subtitle mb-0">Track scheduled sessions, assignments, and booking lifecycle.</p>
+        </div>
+
+        <button mat-flat-button color="primary" type="button" routerLink="/bookings/create">
+          <mat-icon>add_circle</mat-icon>
+          Create Booking
+        </button>
+      </div>
+
+      <div class="filters-grid mb-3">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Search bookings</mat-label>
+          <input matInput [formControl]="searchControl" placeholder="Search by member, equipment, date" />
+          <mat-icon matSuffix>search</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Status</mat-label>
+          <mat-select [formControl]="statusControl">
+            @for (status of statusOptions; track status) {
+              <mat-option [value]="status">{{ status }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      @if (isLoading()) {
+        <div class="fs-skeleton-table mb-3">
+          @for (item of [1, 2, 3, 4]; track item) {
+            <div class="fs-skeleton-row">
+              <div class="fs-skeleton fs-skeleton-line"></div>
+              <div class="fs-skeleton fs-skeleton-line"></div>
+              <div class="fs-skeleton fs-skeleton-line"></div>
+              <div class="fs-skeleton fs-skeleton-line"></div>
+            </div>
+          }
+        </div>
+      } @else if (errorMessage()) {
+        <app-error-state [message]="errorMessage()!" (retry)="loadBookings()" class="fs-empty-spacing" />
+      } @else if (dataSource.filteredData.length === 0) {
+        <app-empty-state
+          icon="event_busy"
+          [title]="hasActiveFilters() ? 'No Bookings Match Filters' : 'No Bookings Yet'"
+          [message]="hasActiveFilters() ? 'Try changing your search or booking status filter.' : 'Create your first booking to start scheduling sessions.'"
+          [actionLabel]="hasActiveFilters() ? 'Clear Filters' : ''"
+          (actionClick)="resetFilters()"
+          class="fs-empty-spacing"
+        />
+      } @else {
+        <div class="table-wrap">
+          <table mat-table [dataSource]="dataSource" class="w-100">
+            <ng-container matColumnDef="member">
+              <th mat-header-cell *matHeaderCellDef>Member</th>
+              <td mat-cell *matCellDef="let row">{{ row.memberName }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="equipment">
+              <th mat-header-cell *matHeaderCellDef>Equipment</th>
+              <td mat-cell *matCellDef="let row">{{ row.equipmentName }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="schedule">
+              <th mat-header-cell *matHeaderCellDef>Schedule</th>
+              <td mat-cell *matCellDef="let row">
+                <div class="schedule-cell">
+                  <p class="mb-0 date">{{ row.bookingDate }}</p>
+                  <p class="mb-0 time">{{ row.bookingTime }}</p>
+                </div>
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="status">
+              <th mat-header-cell *matHeaderCellDef>Status</th>
+              <td mat-cell *matCellDef="let row">
+                <mat-chip [class]="statusClass(row.status)">{{ row.status }}</mat-chip>
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="actions">
+              <th mat-header-cell *matHeaderCellDef class="text-end">Actions</th>
+              <td mat-cell *matCellDef="let row" class="text-end">
+                <div class="action-buttons">
+                  <button mat-icon-button color="primary" type="button" [routerLink]="['/bookings', row.id]" aria-label="View booking details">
+                    <mat-icon>visibility</mat-icon>
+                  </button>
+                  <button mat-icon-button color="primary" type="button" [routerLink]="['/bookings', row.id, 'edit']" aria-label="Edit booking">
+                    <mat-icon>edit</mat-icon>
+                  </button>
+                  <button mat-icon-button color="warn" type="button" (click)="openDeleteDialog(row)" [disabled]="isDeleting()" aria-label="Delete booking">
+                    <mat-icon>delete</mat-icon>
+                  </button>
+                </div>
+              </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+          </table>
+        </div>
+
+        <mat-paginator [pageSize]="10" [pageSizeOptions]="pageSizeOptions" showFirstLastButtons class="mt-2"></mat-paginator>
+      }
+    </mat-card-content>
+  </mat-card>
+</section>

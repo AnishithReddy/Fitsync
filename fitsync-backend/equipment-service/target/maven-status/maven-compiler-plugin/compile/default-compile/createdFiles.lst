@@ -1,0 +1,11 @@
+com\fitsync\equipment\service\EquipmentServiceImpl.class
+com\fitsync\equipment\EquipmentServiceApplication.class
+com\fitsync\equipment\service\EquipmentService.class
+com\fitsync\equipment\entity\Equipment.class
+com\fitsync\equipment\dto\EquipmentResponseDTO.class
+com\fitsync\equipment\repository\EquipmentRepository.class
+com\fitsync\equipment\exception\ResourceNotFoundException.class
+com\fitsync\equipment\controller\EquipmentController.class
+com\fitsync\equipment\dto\EquipmentRequestDTO.class
+com\fitsync\equipment\exception\ErrorResponse.class
+com\fitsync\equipment\exception\GlobalExceptionHandler.class

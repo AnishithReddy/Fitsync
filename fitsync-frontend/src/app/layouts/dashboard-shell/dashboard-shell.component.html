@@ -1,0 +1,20 @@
+<app-navbar (toggleMenu)="toggleSidebar()" />
+
+<mat-sidenav-container class="shell-container" autosize>
+  <mat-sidenav
+    aria-label="Sidebar navigation"
+    [mode]="isHandset() ? 'over' : 'side'"
+    [opened]="sidebarOpened()"
+    [fixedInViewport]="isHandset()"
+    fixedTopGap="72"
+  >
+    <app-sidebar [navItems]="navItems()" (itemSelected)="closeSidebarOnMobile()" />
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <main class="shell-content px-3 px-lg-4 py-4" id="main-content" role="main">
+      <router-outlet />
+    </main>
+    <app-footer />
+  </mat-sidenav-content>
+</mat-sidenav-container>

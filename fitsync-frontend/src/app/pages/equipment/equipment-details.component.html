@@ -1,0 +1,51 @@
+<section class="equipment-details-page">
+  <button mat-stroked-button routerLink="/equipment" type="button" class="mb-3">
+    <mat-icon>arrow_back</mat-icon>
+    Back to Equipment
+  </button>
+
+  @if (isLoading()) {
+    <mat-card class="state-card">
+      <mat-card-content class="state-center">
+        <mat-spinner diameter="44"></mat-spinner>
+      </mat-card-content>
+    </mat-card>
+  } @else if (errorMessage()) {
+    <mat-card class="state-card">
+      <mat-card-content>
+        <p class="error-text mb-0">{{ errorMessage() }}</p>
+      </mat-card-content>
+    </mat-card>
+  } @else if (equipment(); as item) {
+    <mat-card class="details-card">
+      <mat-card-content>
+        <div class="details-head">
+          <div>
+            <p class="eyebrow mb-1">Equipment Profile</p>
+            <h1 class="mb-1">{{ item.machineName }}</h1>
+            <p class="mb-0 text-muted-light">Equipment ID: {{ item.id }}</p>
+          </div>
+          <div class="badge-group">
+            <mat-chip [class]="conditionClass(item.conditionStatus)">{{ item.conditionStatus }}</mat-chip>
+            <mat-chip [class]="availabilityClass(item.availability)">{{ item.availability }}</mat-chip>
+          </div>
+        </div>
+
+        <div class="details-grid mt-4">
+          <article>
+            <h3>Last Maintenance Date</h3>
+            <p>{{ item.lastMaintenanceDate || 'Not available' }}</p>
+          </article>
+          <article>
+            <h3>Availability</h3>
+            <p>{{ item.availability }}</p>
+          </article>
+          <article>
+            <h3>Condition Status</h3>
+            <p>{{ item.conditionStatus }}</p>
+          </article>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  }
+</section>

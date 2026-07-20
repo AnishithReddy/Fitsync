@@ -1,0 +1,14 @@
+C:\Users\palch\Downloads\Fitsync\member-service\src\main\java\com\fitsync\member\service\MemberServiceImpl.java
+C:\Users\palch\Downloads\Fitsync\member-service\src\main\java\com\fitsync\member\controller\MemberController.java
+C:\Users\palch\Downloads\Fitsync\member-service\src\main\java\com\fitsync\member\client\dto\EquipmentSummaryDTO.java
+C:\Users\palch\Downloads\Fitsync\member-service\src\main\java\com\fitsync\member\exception\GlobalExceptionHandler.java
+C:\Users\palch\Downloads\Fitsync\member-service\src\main\java\com\fitsync\member\exception\ResourceNotFoundException.java
+C:\Users\palch\Downloads\Fitsync\member-service\src\main\java\com\fitsync\member\service\MemberService.java
+C:\Users\palch\Downloads\Fitsync\member-service\src\main\java\com\fitsync\member\MemberServiceApplication.java
+C:\Users\palch\Downloads\Fitsync\member-service\src\main\java\com\fitsync\member\entity\Member.java
+C:\Users\palch\Downloads\Fitsync\member-service\src\main\java\com\fitsync\member\exception\ErrorDetails.java
+C:\Users\palch\Downloads\Fitsync\member-service\src\main\java\com\fitsync\member\client\EquipmentClient.java
+C:\Users\palch\Downloads\Fitsync\member-service\src\main\java\com\fitsync\member\repository\MemberRepository.java
+C:\Users\palch\Downloads\Fitsync\member-service\src\main\java\com\fitsync\member\security\WebSecurityConfig.java
+C:\Users\palch\Downloads\Fitsync\member-service\src\main\java\com\fitsync\member\dto\MemberRequestDTO.java
+C:\Users\palch\Downloads\Fitsync\member-service\src\main\java\com\fitsync\member\dto\MemberResponseDTO.java

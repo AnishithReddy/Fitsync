@@ -1,0 +1,5 @@
+package com.fitsync.member.config;
+
+public class MemberDataInitializer {
+
+}

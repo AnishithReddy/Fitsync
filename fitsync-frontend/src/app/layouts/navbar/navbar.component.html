@@ -1,0 +1,31 @@
+<mat-toolbar class="fitsync-toolbar px-3 px-lg-4" role="navigation" aria-label="Top navigation">
+  <button mat-icon-button type="button" class="menu-btn me-2" (click)="toggleMenu.emit()" aria-label="Toggle navigation menu">
+    <mat-icon>menu</mat-icon>
+  </button>
+
+  <a routerLink="/dashboard" class="brand-link d-flex align-items-center gap-2 text-decoration-none text-white">
+    <span class="brand-badge">FS</span>
+    <span class="brand-title">FitSync</span>
+  </a>
+
+  <span class="toolbar-spacer"></span>
+
+  <div class="d-flex align-items-center gap-3">
+    @if (identity(); as user) {
+      <div class="user-chip">
+        <mat-icon>account_circle</mat-icon>
+        <div class="d-flex flex-column">
+          <span>{{ user.username }}</span>
+          @if (roleDisplayName(); as role) {
+            <small class="role-label">{{ role }}</small>
+          }
+        </div>
+      </div>
+    }
+
+    <button mat-flat-button color="primary" type="button" class="logout-btn" aria-label="Logout from FitSync" (click)="onLogout()">
+      <mat-icon>logout</mat-icon>
+      <span class="logout-label">Logout</span>
+    </button>
+  </div>
+</mat-toolbar>

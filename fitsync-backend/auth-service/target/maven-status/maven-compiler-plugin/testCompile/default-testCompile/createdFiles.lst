@@ -1,0 +1,12 @@
+com\fitsync\auth\AuthServiceApplicationTest.class
+com\fitsync\auth\security\SecurityConfigTest.class
+com\fitsync\auth\security\AuthTokenFilterTest.class
+com\fitsync\auth\dto\UserRegisterDTOTest.class
+com\fitsync\auth\controller\AuthControllerTest.class
+com\fitsync\auth\service\AuthServiceImplTest.class
+com\fitsync\auth\entity\UserTest.class
+com\fitsync\auth\exception\GlobalExceptionHandlerTest.class
+com\fitsync\auth\dto\UserLoginDTOTest.class
+com\fitsync\auth\entity\RoleTest.class
+com\fitsync\auth\security\JwtTokenProviderTest.class
+com\fitsync\auth\dto\AuthResponseDTOTest.class

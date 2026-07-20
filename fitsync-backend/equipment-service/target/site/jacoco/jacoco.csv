@@ -1,0 +1,10 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+equipment-service,com.fitsync.equipment,EquipmentServiceApplication,5,3,0,0,2,1,1,1,1,1
+equipment-service,com.fitsync.equipment.service,EquipmentServiceImpl,0,96,0,0,0,26,0,8,0,8
+equipment-service,com.fitsync.equipment.dto,EquipmentRequestDTO,0,17,0,0,0,7,0,5,0,5
+equipment-service,com.fitsync.equipment.dto,EquipmentResponseDTO,3,27,0,0,1,10,1,5,1,5
+equipment-service,com.fitsync.equipment.entity,Equipment,0,31,0,0,0,9,0,9,0,9
+equipment-service,com.fitsync.equipment.exception,GlobalExceptionHandler,0,69,0,0,0,13,0,3,0,3
+equipment-service,com.fitsync.equipment.exception,ResourceNotFoundException,4,0,0,0,2,0,1,0,1,0
+equipment-service,com.fitsync.equipment.exception,ErrorResponse,56,0,0,0,24,0,12,0,12,0
+equipment-service,com.fitsync.equipment.controller,EquipmentController,0,44,0,0,0,10,0,6,0,6

@@ -1,0 +1,64 @@
+package com.fitsync.auth.config;
+
+import com.fitsync.auth.entity.Role;
+import com.fitsync.auth.entity.User;
+import com.fitsync.auth.repository.UserRepository;
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Component;
+
+@Component
+public class AuthDataInitializer implements CommandLineRunner {
+
+    private final UserRepository repository;
+    private final PasswordEncoder passwordEncoder;
+
+    public AuthDataInitializer(UserRepository repository,
+                               PasswordEncoder passwordEncoder) {
+        this.repository = repository;
+        this.passwordEncoder = passwordEncoder;
+    }
+
+    @Override
+    public void run(String... args) {
+
+        if (repository.count() > 0)
+            return;
+
+        createUser("admin", "admin@fitsync.com", "admin123", Role.ADMIN);
+        createUser("staff", "staff@fitsync.com", "staff123", Role.STAFF);
+
+        createUser("rahul", "rahul@gmail.com", "rahul123", Role.MEMBER);
+        createUser("priya", "priya@gmail.com", "priya123", Role.MEMBER);
+        createUser("arjun", "arjun@gmail.com", "arjun123", Role.MEMBER);
+        createUser("sneha", "sneha@gmail.com", "sneha123", Role.MEMBER);
+        createUser("karthik", "karthik@gmail.com", "karthik123", Role.MEMBER);
+        createUser("rohit", "rohit@gmail.com", "rohit123", Role.MEMBER);
+        createUser("ananya", "ananya@gmail.com", "ananya123", Role.MEMBER);
+        createUser("vikram", "vikram@gmail.com", "vikram123", Role.MEMBER);
+        createUser("deepika", "deepika@gmail.com", "deepika123", Role.MEMBER);
+        createUser("pooja", "pooja@gmail.com", "pooja123", Role.MEMBER);
+        createUser("harsha", "harsha@gmail.com", "harsha123", Role.MEMBER);
+        createUser("saikiran", "saikiran@gmail.com", "saikiran123", Role.MEMBER);
+        createUser("nikhil", "nikhil@gmail.com", "nikhil123", Role.MEMBER);
+        createUser("aakash", "aakash@gmail.com", "aakash123", Role.MEMBER);
+        createUser("neha", "neha@gmail.com", "neha123", Role.MEMBER);
+
+        System.out.println("========== Demo Users Created ==========");
+    }
+
+    private void createUser(String username,
+                            String email,
+                            String password,
+                            Role role) {
+
+        User user = new User();
+        user.setUsername(username);
+        user.setEmail(email);
+        user.setPassword(passwordEncoder.encode(password));
+        user.setRole(role);
+        user.setEnabled(true);
+
+        repository.save(user);
+    }
+}

@@ -1,0 +1,12 @@
+C:\Users\palch\Downloads\Fitsync\auth-service\src\test\java\com\fitsync\auth\dto\AuthResponseDTOTest.java
+C:\Users\palch\Downloads\Fitsync\auth-service\src\test\java\com\fitsync\auth\security\JwtTokenProviderTest.java
+C:\Users\palch\Downloads\Fitsync\auth-service\src\test\java\com\fitsync\auth\AuthServiceApplicationTest.java
+C:\Users\palch\Downloads\Fitsync\auth-service\src\test\java\com\fitsync\auth\exception\GlobalExceptionHandlerTest.java
+C:\Users\palch\Downloads\Fitsync\auth-service\src\test\java\com\fitsync\auth\service\AuthServiceImplTest.java
+C:\Users\palch\Downloads\Fitsync\auth-service\src\test\java\com\fitsync\auth\dto\UserLoginDTOTest.java
+C:\Users\palch\Downloads\Fitsync\auth-service\src\test\java\com\fitsync\auth\entity\RoleTest.java
+C:\Users\palch\Downloads\Fitsync\auth-service\src\test\java\com\fitsync\auth\controller\AuthControllerTest.java
+C:\Users\palch\Downloads\Fitsync\auth-service\src\test\java\com\fitsync\auth\entity\UserTest.java
+C:\Users\palch\Downloads\Fitsync\auth-service\src\test\java\com\fitsync\auth\security\SecurityConfigTest.java
+C:\Users\palch\Downloads\Fitsync\auth-service\src\test\java\com\fitsync\auth\dto\UserRegisterDTOTest.java
+C:\Users\palch\Downloads\Fitsync\auth-service\src\test\java\com\fitsync\auth\security\AuthTokenFilterTest.java

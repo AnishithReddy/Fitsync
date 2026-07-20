@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitSync MVC Client</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 2rem; background: #f7f9fc; color: #1c2530; }
+        .card { background: #fff; border: 1px solid #dce3ed; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
+        label { display: block; margin-top: 0.75rem; font-weight: 600; }
+        input[type="text"] { width: 100%; padding: 0.6rem; margin-top: 0.25rem; box-sizing: border-box; }
+        button { margin-top: 1rem; padding: 0.6rem 1rem; background: #1463ff; color: #fff; border: none; border-radius: 6px; cursor: pointer; }
+        button:hover { background: #0f52d1; }
+        pre { white-space: pre-wrap; word-break: break-word; background: #0f1720; color: #d7e0ea; padding: 1rem; border-radius: 6px; }
+        .meta { font-size: 0.95rem; color: #425466; }
+        a { color: #1463ff; text-decoration: none; }
+    </style>
+</head>
+<body>
+<h1>FitSync MVC Client</h1>
+<p class="meta">Calls microservice APIs through API Gateway using <code>RestTemplate</code>.</p>
+
+<div class="card">
+    <h2>Quick Sample</h2>
+    <a href="/sample/auth-health">Call /auth/health (No token required)</a>
+</div>
+
+<div class="card">
+    <h2>Custom GET Call via Gateway</h2>
+    <form method="post" action="/call">
+        <label for="path">Gateway Path</label>
+        <input id="path" name="path" type="text" th:value="${path}" placeholder="/auth/health" required>
+
+        <label for="token">Bearer Token (optional)</label>
+        <input id="token" name="token" type="text" th:value="${token}" placeholder="JWT without 'Bearer ' prefix">
+
+        <button type="submit">Call API</button>
+    </form>
+    <p class="meta">Examples: <code>/auth/health</code>, <code>/members</code>, <code>/equipment</code>, <code>/booking</code></p>
+</div>
+
+<div class="card" th:if="${result != null}">
+    <h2>Response</h2>
+    <p><strong>Endpoint:</strong> <span th:text="${result.endpoint}"></span></p>
+    <p><strong>Status:</strong> <span th:text="${result.statusCode}"></span></p>
+    <p th:if="${result.error != null}"><strong>Error:</strong> <span th:text="${result.error}"></span></p>
+    <pre th:text="${result.responseBody}"></pre>
+</div>
+</body>
+</html>

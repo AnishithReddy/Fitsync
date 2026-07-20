@@ -1,0 +1,124 @@
+<section class="dashboard-page fs-fade-in">
+  <mat-card class="hero-card mb-4 fs-slide-up">
+    <mat-card-content class="d-flex flex-column flex-lg-row align-items-start align-items-lg-center justify-content-between gap-3">
+      <div>
+        <p class="eyebrow mb-2">Performance Dashboard</p>
+        <h1 class="mb-2">Welcome back{{ userIdentity()?.username ? ', ' + userIdentity()?.username : '' }}</h1>
+        <p class="hero-subtitle mb-0">Track members, operations, and booking performance in one unified control panel.</p>
+      </div>
+      <div class="hero-pill">Role: {{ userIdentity()?.role ?? 'USER' }}</div>
+    </mat-card-content>
+  </mat-card>
+
+  @if (isLoading()) {
+    <div class="stats-grid mb-4">
+      @for (item of [1, 2, 3, 4]; track item) {
+        <mat-card class="stat-card">
+          <mat-card-content>
+            <div class="fs-skeleton fs-skeleton-line mb-2"></div>
+            <div class="fs-skeleton fs-skeleton-line w-50 mb-2"></div>
+            <div class="fs-skeleton fs-skeleton-line w-75"></div>
+          </mat-card-content>
+        </mat-card>
+      }
+    </div>
+
+    <div class="content-grid">
+      <mat-card class="chart-card">
+        <mat-card-content>
+          <div class="fs-skeleton fs-skeleton-block"></div>
+        </mat-card-content>
+      </mat-card>
+      <mat-card class="chart-card">
+        <mat-card-content>
+          <div class="fs-skeleton fs-skeleton-block"></div>
+        </mat-card-content>
+      </mat-card>
+      <mat-card class="activity-card">
+        <mat-card-content>
+          <div class="fs-skeleton-table">
+            @for (item of [1, 2, 3]; track item) {
+              <div class="fs-skeleton fs-skeleton-line"></div>
+            }
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  } @else {
+    <div class="stats-grid mb-4">
+      @for (card of statCards(); track card.label) {
+        <mat-card class="stat-card fs-slide-up">
+          <mat-card-content>
+            <div class="stat-head">
+              <p class="stat-label">{{ card.label }}</p>
+              <mat-icon>{{ card.icon }}</mat-icon>
+            </div>
+            <h2>{{ card.value }}</h2>
+            <p class="stat-trend" [class.positive]="card.trendPositive" [class.negative]="!card.trendPositive">
+              {{ card.trend }}
+            </p>
+          </mat-card-content>
+        </mat-card>
+      }
+    </div>
+
+    <div class="content-grid">
+      <mat-card class="chart-card fs-slide-up">
+        <mat-card-header>
+          <mat-card-title>Weekly Member Growth</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="chart-wrap">
+            <canvas
+              baseChart
+              [type]="'line'"
+              [data]="memberGrowthChartData()"
+              [options]="lineChartOptions"
+            ></canvas>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="chart-card fs-slide-up">
+        <mat-card-header>
+          <mat-card-title>Booking Status Split</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="chart-wrap chart-wrap-sm">
+            <canvas
+              baseChart
+              [type]="'doughnut'"
+              [data]="bookingStatusChartData()"
+              [options]="doughnutChartOptions"
+            ></canvas>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="activity-card fs-slide-up">
+        <mat-card-header>
+          <mat-card-title>Recent Activity</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          @if (!activities().length) {
+            <app-empty-state
+              icon="event_busy"
+              title="No Recent Activity"
+              message="Activity feed will appear here as team operations progress."
+            />
+          } @else {
+            <div class="activity-list">
+              @for (activity of activities(); track activity.id) {
+                <article class="activity-item" [class]="activityToneClass(activity)">
+                  <h3>{{ activity.title }}</h3>
+                  <p>{{ activity.detail }}</p>
+                  <span>{{ activity.time }}</span>
+                </article>
+              }
+            </div>
+          }
+        </mat-card-content>
+      </mat-card>
+    </div>
+  }
+</section>

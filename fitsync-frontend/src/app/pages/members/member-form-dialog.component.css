@@ -1,0 +1,8 @@
+.dialog-content {
+  min-width: min(700px, 92vw);
+  padding-top: 0.45rem;
+}
+
+:host ::ng-deep mat-dialog-actions {
+  gap: 0.45rem;
+}

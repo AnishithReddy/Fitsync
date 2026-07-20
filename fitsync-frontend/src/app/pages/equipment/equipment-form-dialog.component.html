@@ -1,0 +1,54 @@
+<h2 mat-dialog-title>{{ title }}</h2>
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <mat-dialog-content class="dialog-content">
+    <div class="row g-3">
+      <div class="col-12">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Machine Name</mat-label>
+          <input matInput formControlName="machineName" />
+          @if (form.controls.machineName.touched && form.controls.machineName.invalid) {
+            <mat-error>Machine name must be at least 2 characters.</mat-error>
+          }
+        </mat-form-field>
+      </div>
+
+      <div class="col-12 col-md-6">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Condition Status</mat-label>
+          <mat-select formControlName="conditionStatus">
+            @for (condition of conditionOptions; track condition) {
+              <mat-option [value]="condition">{{ condition }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <div class="col-12 col-md-6">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Availability</mat-label>
+          <mat-select formControlName="availability">
+            @for (availability of availabilityOptions; track availability) {
+              <mat-option [value]="availability">{{ availability }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <div class="col-12 col-md-6">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Last Maintenance Date</mat-label>
+          <input matInput type="date" formControlName="lastMaintenanceDate" />
+          @if (form.controls.lastMaintenanceDate.touched && form.controls.lastMaintenanceDate.invalid) {
+            <mat-error>Maintenance date is required.</mat-error>
+          }
+        </mat-form-field>
+      </div>
+    </div>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end" class="pt-2">
+    <button mat-stroked-button type="button" (click)="close()">Cancel</button>
+    <button mat-flat-button color="primary" type="submit">{{ submitLabel }}</button>
+  </mat-dialog-actions>
+</form>

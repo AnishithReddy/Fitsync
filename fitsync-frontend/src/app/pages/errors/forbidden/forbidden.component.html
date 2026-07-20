@@ -1,0 +1,12 @@
+<section class="error-page-wrapper fs-fade-in">
+  <mat-card class="error-page-card">
+    <div class="status-code">403</div>
+    <h1>Access Denied</h1>
+    <p>You do not have sufficient permissions to open this section.</p>
+
+    <div class="d-flex flex-wrap justify-content-center gap-2 mt-2">
+      <button mat-flat-button color="primary" type="button" (click)="onPrimaryAction()">{{ actionLabel() }}</button>
+      <button mat-stroked-button type="button" routerLink="/dashboard">Home</button>
+    </div>
+  </mat-card>
+</section>

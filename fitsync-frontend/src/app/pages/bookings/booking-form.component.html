@@ -1,0 +1,100 @@
+<section class="booking-form-page">
+  <button mat-stroked-button routerLink="/bookings" type="button" class="mb-3">
+    <mat-icon>arrow_back</mat-icon>
+    Back to Bookings
+  </button>
+
+  <mat-card class="booking-form-card">
+    <mat-card-content>
+      <div class="mb-3">
+        <p class="eyebrow mb-1">FitSync Booking Workflow</p>
+        <h1 class="mb-1">{{ title() }}</h1>
+        <p class="subtitle mb-0">Assign member, equipment, date and session time.</p>
+      </div>
+
+      @if (isLoading()) {
+        <mat-progress-bar mode="indeterminate" class="mb-3"></mat-progress-bar>
+      }
+
+      <form [formGroup]="form" (ngSubmit)="submit()" class="d-grid gap-3">
+        <div class="row g-3">
+          <div class="col-12 col-md-6">
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>Member</mat-label>
+              <mat-select formControlName="memberId">
+                @for (member of memberOptions(); track member.id) {
+                  <mat-option [value]="member.id">{{ member.label }}</mat-option>
+                }
+              </mat-select>
+              @if (form.controls.memberId.touched && form.controls.memberId.invalid) {
+                <mat-error>Select a member.</mat-error>
+              }
+            </mat-form-field>
+          </div>
+
+          <div class="col-12 col-md-6">
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>Equipment</mat-label>
+              <mat-select formControlName="equipmentId">
+                @for (equipment of equipmentOptions(); track equipment.id) {
+                  <mat-option [value]="equipment.id">{{ equipment.label }}</mat-option>
+                }
+              </mat-select>
+              @if (form.controls.equipmentId.touched && form.controls.equipmentId.invalid) {
+                <mat-error>Select equipment.</mat-error>
+              }
+            </mat-form-field>
+          </div>
+
+          <div class="col-12 col-md-6">
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>Booking Date</mat-label>
+              <input matInput [matDatepicker]="picker" [min]="minBookingDate" formControlName="bookingDate" />
+              <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+              <mat-datepicker #picker></mat-datepicker>
+              @if (form.controls.bookingDate.hasError('required') && form.controls.bookingDate.touched) {
+                <mat-error>Select booking date.</mat-error>
+              }
+              @if (form.controls.bookingDate.hasError('pastDate') && form.controls.bookingDate.touched) {
+                <mat-error>Booking date cannot be in the past.</mat-error>
+              }
+            </mat-form-field>
+          </div>
+
+          <div class="col-12 col-md-6">
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>Booking Time</mat-label>
+              <input matInput type="time" formControlName="bookingTime" />
+              <mat-hint>Use local gym time.</mat-hint>
+              @if (form.controls.bookingTime.touched && form.controls.bookingTime.invalid) {
+                <mat-error>Select booking time.</mat-error>
+              }
+            </mat-form-field>
+          </div>
+
+          <div class="col-12 col-md-6">
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>Status</mat-label>
+              <mat-select formControlName="status">
+                @for (status of statusOptions; track status) {
+                  <mat-option [value]="status">{{ status }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-end gap-2">
+          <button mat-stroked-button type="button" routerLink="/bookings">Cancel</button>
+          <button mat-flat-button color="primary" type="submit" [disabled]="isSubmitting()">
+            @if (isSubmitting()) {
+              <mat-spinner diameter="18" />
+            } @else {
+              <span>{{ submitLabel() }}</span>
+            }
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</section>
